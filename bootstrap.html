@@ -1,0 +1,1084 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <!-- bootstrap css
+       <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-EVSTQN3/azprG1Anm3QDgpJLIm9Nao0Yz1ztcQTwFspd3yD65VohhpuuCOmLASjC" crossorigin="anonymous"> -->
+  <title>shivatmajam creation</title>
+  <!-- Bootstrap CSS -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css"
+    integrity="sha512-2SwdPD6INVrV/lHTZbO2nodKhrnDdJK9/kg2XD1r9uGqPo1cUbujc+IYdlYdEErWNu69gVcYgdxlmVmzTWnetw=="
+    crossorigin="anonymous" referrerpolicy="no-referrer" />
+
+
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <style>
+    /* Hero Section */
+    .hero {
+      background: url(./asstes/bg\ 2.webp) no-repeat center center/cover;
+      background-size: cover;
+      background-position: center;
+      padding-top: 100px;
+      color: white;
+      height: 100vh;
+      display: flex;
+      align-items: center;
+      text-align: center;
+    }
+
+    /* Dark overlay for text readability (NO BLUR) */
+.hero::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.35); /* sirf dark shade, blur nahi */
+  z-index: 1;
+}
+
+.hero .container {
+  position: relative;
+  z-index: 2;
+}
+
+    .card-img-top.fixed-img {
+      height: 550px;
+      width: 100%;
+      object-fit: cover;
+      border-top-left-radius: 0.5rem;
+      border-top-right-radius: 0.5rem;
+    }
+
+/* === SAME SIZE CARD FOR ALL IDOLS (ECO / POP / ALL) === */
+.idol-card .card {
+  height: 100%;
+  border-radius: 18px;
+  overflow: hidden;
+  transition: 0.3s ease;
+}
+
+/* === SAME SIZE IMAGE FOR ALL IDOLS === */
+.card-img-top.fixed-img {
+  height: 380px;          /* 🔥 sab images same height */
+  width: 100%;
+  object-fit: cover;     /* image crop hogi but stretch nahi hogi */
+  object-position: center;
+}
+
+/* Card hover thoda premium */
+.idol-card .card:hover {
+  transform: translateY(-6px) scale(1.02);
+  box-shadow: 0 15px 35px rgba(0,0,0,0.3);
+}
+
+    .navbar-brand {
+      font-size: 12px;
+      font-weight: bold;
+    }
+
+    .navbar-nav .nav-link {
+      font-size: 18px;
+      font-weight: 500;
+      letter-spacing: 0.5px;
+    }
+
+
+    .hero h1 {
+      font-size: 4rem;
+      font-weight: 900;
+      color: #ffd700;
+      /* golden color */
+      text-transform: uppercase;
+      letter-spacing: 3px;
+      text-shadow: 2px 2px 8px rgba(0, 0, 0, 0.7);
+      font-family: 'Poppins', sans-serif;
+    }
+
+    .hero p {
+      /* font-size: 2rem;
+      font-family: 'Franklin Gothic Medium', 'Arial Narrow', Arial, sans-serif; */
+      font-size: 1.8rem;
+      font-weight: 500;
+      color: #fff;
+      letter-spacing: 1px;
+      margin-top: 15px;
+      text-shadow: 1px 1px 5px rgba(0, 0, 0, 0.6);
+      font-family: 'Dancing Script', cursive;
+
+    }
+
+    /* Card Hover */
+    .card:hover {
+      transform: scale(1.05);
+      transition: 0.3s;
+    }
+
+    .vibrant-navbar .btn-success {
+  box-shadow: 0 6px 15px rgba(37, 211, 102, 0.5);
+  transition: 0.3s;
+}
+.vibrant-navbar .btn-success:hover {
+  transform: translateY(-2px);
+}
+
+.vibrant-navbar .btn-warning {
+  background: linear-gradient(135deg, #ffe259, #ffa751);
+  border: none;
+  box-shadow: 0 6px 18px rgba(255, 167, 81, 0.6);
+  transition: 0.3s;
+}
+.vibrant-navbar .btn-warning:hover {
+  transform: translateY(-2px) scale(1.03);
+}
+
+/* Navbar CTA Center on Mobile */
+@media (max-width: 991px) {
+  .nav-cta {
+    display: flex;
+    flex-direction: column;   /* ek ke niche ek */
+    align-items: center;      /* BICH ME */
+    gap: 12px;
+  }
+
+  .navbar-nav {
+    align-items: center;
+  }
+}
+
+
+
+/* ====services css====  */
+.services-section {
+  min-height: 100vh;
+  padding: 80px 10%;
+  background: url("./asstes/bg\ img.jpg") no-repeat center center/cover;
+  position: relative;
+}
+
+/* Dark overlay for contrast */
+.services-section::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.55);
+  z-index: 1;
+}
+
+.services-section * {
+  position: relative;
+  z-index: 2;
+}
+
+.section-title {
+  text-align: center;
+  font-size: 3rem;
+  margin-bottom: 50px;
+  color: #fff;
+  letter-spacing: 2px;
+  text-shadow: 0 0 20px rgba(255, 105, 180, 0.6);
+}
+
+/* Grid layout */
+.services-grid {
+  display: grid;
+  /* grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); */
+   grid-template-columns: repeat(4, 1fr); /* Desktop */
+  gap: 30px;
+   max-width: 1200px;
+   margin: 0 auto;   /* 👈 Center container */
+  justify-items: center;
+}
+
+.last-row {
+  grid-column: 1 / -1;          /* Full width */
+  display: flex;
+  justify-content: center;     /* 👈 Bich me aa jayenge */
+  gap: 30px;
+}
+
+
+/* Glassmorphism card */
+.service-card {
+  background: rgba(255, 255, 255, 0.15);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border-radius: 18px;
+    max-width: 320px;  
+  padding: 30px 25px;
+  color: #fff;
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.5);
+  transition: all 0.4s ease;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  cursor: pointer;
+}
+
+/* Hover 3D effect */
+.service-card:hover {
+  transform: translateY(-12px) scale(1.03);
+  box-shadow: 0 20px 60px rgba(255, 0, 150, 0.6);
+  background: rgba(255, 255, 255, 0.22);
+}
+
+.service-card h3 {
+  font-size: 1.4rem;
+  margin-bottom: 12px;
+  color: #ffcc70;
+}
+
+.service-card p {
+  font-size: 0.95rem;
+  line-height: 1.6;
+  color: #f1f1f1;
+}
+
+/* Mobile responsive */
+@media (max-width: 992px) {
+  .section-title {
+    font-size: 2.2rem;
+      grid-template-columns: repeat(2, 1fr); /* Tablet */
+  }
+}
+
+/* contact css */
+.contact-section {
+  padding: 100px 10%;
+  background: radial-gradient(circle at top, #fff1e6, #ffefe0, #fff);
+  position: relative;
+}
+
+.section-title {
+  text-align: center;
+  font-size: 48px;
+  font-weight: 800;
+  letter-spacing: 1px;
+  background: linear-gradient(135deg, #ff7a18, #ff2d55);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.section-subtitle {
+  text-align: center;
+  margin-bottom: 60px;
+  font-size: 26px;
+  font-weight: 700;
+  color: #555;
+}
+
+.contact-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 40px;
+}
+
+.contact-card {
+  padding: 35px;
+  border-radius: 20px;
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
+  transition: 0.4s ease;
+}
+
+.contact-card:hover {
+  transform: translateY(-10px) scale(1.02);
+}
+
+.glass {
+  background: rgba(255, 255, 255, 0.75);
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 140, 0, 0.2);
+}
+
+.contact-card h3 {
+  font-size: 24px;
+  margin-bottom: 20px;
+  color: #ff6a00;
+}
+
+.contact-card ul {
+  list-style: none;
+  padding: 0;
+}
+
+.contact-card ul li {
+  margin-bottom: 12px;
+  font-size: 16px;
+}
+
+.contact-card a {
+  color: #222;
+  text-decoration: none;
+  font-weight: 500;
+}
+
+.contact-card a:hover {
+  color: #ff2d55;
+}
+
+.contact-buttons {
+  margin-top: 25px;
+  display: flex;
+  gap: 15px;
+  flex-wrap: wrap;
+}
+
+.btn {
+  padding: 12px 22px;
+  border-radius: 50px;
+  border: none;
+  text-decoration: none;
+  font-weight: 600;
+  transition: 0.3s ease;
+}
+
+.whatsapp-btn {
+  background: linear-gradient(135deg, #25d366, #128c7e);
+  color: white;
+  box-shadow: 0 10px 25px rgba(18, 140, 126, 0.4);
+}
+
+.order-btn {
+  background: linear-gradient(135deg, #ffb347, #ffcc33);
+  color: #222;
+  box-shadow: 0 10px 25px rgba(255, 204, 51, 0.4);
+}
+
+.btn:hover {
+  transform: translateY(-3px) scale(1.05);
+}
+
+.map-wrapper {
+  margin-top: 20px;
+  overflow: hidden;
+  border-radius: 16px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+}
+
+.map-wrapper iframe {
+  width: 100%;
+  height: 260px;
+  border: none;
+}
+
+/* Mobile Friendly */
+@media (max-width: 768px) {
+  .section-title {
+    font-size: 32px;
+  }
+}
+
+
+
+    /* ===== Vibrant Festive Navbar ===== */
+.vibrant-navbar {
+  background: linear-gradient(135deg, #ff6a00, #ee0979); /* saffron → magenta */
+  box-shadow: 0 10px 25px rgba(0,0,0,0.35);
+  padding: 12px 0;
+  transition: 0.3s ease;
+}
+
+.vibrant-navbar .brand-text {
+  color: #fff7d6;
+  font-size: 20px;
+  font-weight: 800;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  text-shadow: 1px 1px 6px rgba(0,0,0,0.4);
+}
+
+.vibrant-navbar .logo-img {
+  height: 42px;
+  border-radius: 10px;
+  box-shadow: 0 0 12px rgba(255, 215, 0, 0.8);
+}
+
+.vibrant-navbar .nav-link {
+  color: #ffffff !important;
+  font-weight: 600;
+  margin: 0 12px;
+  position: relative;
+  transition: 0.3s ease;
+}
+
+/* Neon underline hover */
+.vibrant-navbar .nav-link::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -6px;
+  width: 0%;
+  height: 3px;
+  background: linear-gradient(90deg, #ffe259, #ffa751);
+  transition: 0.3s ease;
+}
+
+.vibrant-navbar .nav-link:hover::after {
+  width: 100%;
+}
+
+.vibrant-navbar .nav-link:hover {
+  color: #ffe259 !important;
+  text-shadow: 0 0 10px rgba(255, 226, 89, 0.9);
+}
+
+/* Mobile toggler */
+.vibrant-navbar .navbar-toggler-icon {
+  filter: brightness(200%);
+}
+
+/* ===== Vibrant Festive Footer ===== */
+.vibrant-footer {
+  background: linear-gradient(135deg, #0f2027, #203a43, #2c5364); /* deep teal gradient */
+  color: #f1f1f1;
+}
+
+.vibrant-footer h5 {
+  color: #ffb703;
+  font-weight: 800;
+  margin-bottom: 15px;
+  letter-spacing: 0.5px;
+}
+
+.vibrant-footer a {
+  color: #f1f1f1;
+  text-decoration: none;
+  transition: 0.3s ease;
+}
+
+.vibrant-footer a:hover {
+  color: #ffb703;
+  padding-left: 6px;
+}
+
+.footer-social a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #ff6a00, #ee0979);
+  color: white;
+  margin-right: 10px;
+  transition: 0.3s ease;
+  box-shadow: 0 6px 15px rgba(0,0,0,0.4);
+}
+
+.footer-social a:hover {
+  transform: translateY(-6px) scale(1.05);
+  box-shadow: 0 10px 25px rgba(255, 106, 0, 0.6);
+}
+
+.footer-bottom {
+  background: rgba(0,0,0,0.35);
+  font-size: 14px;
+}
+
+/* Booking Modal */
+.booking-modal {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.6);
+  backdrop-filter: blur(6px);
+  display: none;
+  align-items: center;
+  justify-content: center;
+  z-index: 9999;
+}
+
+.booking-content {
+  width: 100%;
+  max-width: 420px;
+  padding: 35px;
+  border-radius: 20px;
+  position: relative;
+  animation: zoomIn 0.4s ease;
+}
+
+@keyframes zoomIn {
+  from {
+    transform: scale(0.7);
+    opacity: 0;
+  }
+  to {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+.booking-content h2 {
+  text-align: center;
+  margin-bottom: 20px;
+  background: linear-gradient(135deg, #ff7a18, #ff2d55);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.form-group {
+  margin-bottom: 15px;
+}
+
+.form-group input,
+.form-group select,
+.form-group textarea {
+  width: 100%;
+  padding: 12px 14px;
+  border-radius: 12px;
+  border: 1px solid #ddd;
+  outline: none;
+  font-size: 14px;
+}
+
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus {
+  border-color: #ff7a18;
+  box-shadow: 0 0 0 2px rgba(255, 122, 24, 0.2);
+}
+
+.submit-btn {
+  width: 100%;
+  padding: 14px;
+  border-radius: 50px;
+  border: none;
+  background: linear-gradient(135deg, #ffb347, #ffcc33);
+  font-weight: 700;
+  cursor: pointer;
+  transition: 0.3s ease;
+}
+
+.submit-btn:hover {
+  transform: translateY(-2px) scale(1.03);
+}
+
+.close-btn {
+  position: absolute;
+  top: 12px;
+  right: 16px;
+  font-size: 26px;
+  cursor: pointer;
+}
+
+/* Thank You Popup */
+.thankyou-modal {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.6);
+  backdrop-filter: blur(6px);
+  display: none;
+  align-items: center;
+  justify-content: center;
+  z-index: 10000;
+}
+
+.thankyou-content {
+  width: 100%;
+  max-width: 380px;
+  padding: 40px 30px;
+  border-radius: 24px;
+  text-align: center;
+  animation: popIn 0.5s ease;
+}
+
+@keyframes popIn {
+  0% {
+    transform: scale(0.5) rotate(-5deg);
+    opacity: 0;
+  }
+  100% {
+    transform: scale(1) rotate(0);
+    opacity: 1;
+  }
+}
+
+.tick-circle {
+  width: 70px;
+  height: 70px;
+  background: linear-gradient(135deg, #00c851, #00ff88);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 34px;
+  color: white;
+  margin: 0 auto 15px;
+  animation: pulse 1.5s infinite;
+}
+
+@keyframes pulse {
+  0% {
+    box-shadow: 0 0 0 0 rgba(0, 200, 81, 0.6);
+  }
+  70% {
+    box-shadow: 0 0 0 20px rgba(0, 200, 81, 0);
+  }
+  100% {
+    box-shadow: 0 0 0 0 rgba(0, 200, 81, 0);
+  }
+}
+
+.thankyou-content h2 {
+  margin-bottom: 10px;
+  background: linear-gradient(135deg, #ff7a18, #ff2d55);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.thankyou-btn {
+  margin-top: 20px;
+  padding: 12px 28px;
+  border-radius: 50px;
+  border: none;
+  background: linear-gradient(135deg, #ffb347, #ffcc33);
+  font-weight: 700;
+  cursor: pointer;
+  transition: 0.3s ease;
+}
+
+.thankyou-btn:hover {
+  transform: scale(1.05);
+}
+
+/* search bar css */
+#mainSearchInput {
+  border-radius: 50px;
+  padding: 14px 22px;
+  border: 2px solid #ffb347;
+  transition: 0.3s ease;
+}
+
+#mainSearchInput:focus {
+  border-color: #ff6a00;
+  box-shadow: 0 0 0 4px rgba(255, 106, 0, 0.2);
+}
+
+
+  </style>
+</head>
+
+<body>
+
+  <!-- Navbar -->
+<nav class="navbar navbar-expand-lg fixed-top vibrant-navbar">
+  <div class="container">
+    <a class="navbar-brand d-flex align-items-center gap-2" href="#">
+      <img src="./asstes/logo1.jpg" alt="shivatmajam" class="logo-img">
+      <span class="brand-text">Shivatmajam Creation</span>
+    </a>
+
+ <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+  <span class="navbar-toggler-icon"></span>
+</button>
+
+<div class="collapse navbar-collapse" id="navbarNav">
+  <ul class="navbar-nav ms-auto align-items-lg-center">
+    <li class="nav-item"><a class="nav-link" href="idols.html">Idols</a></li>
+    <li class="nav-item"><a class="nav-link" href="#shadumittimurti">All Idols</a></li>
+    <li class="nav-item"><a class="nav-link" href="#services">Services</a></li>
+    <li class="nav-item"><a class="nav-link" href="#enquiries">Enquiries</a></li>
+    <li class="nav-item"><a class="nav-link" href="#contact">Contact</a></li>
+
+    <li class="nav-item ms-lg-3">
+      <a class="btn btn-success rounded-pill px-3" href="https://wa.me/918286631234" target="_blank">
+        <i class="fa-brands fa-whatsapp me-1"></i> WhatsApp
+      </a>
+    </li>
+
+    <li class="nav-item ms-lg-2">
+      <a class="btn btn-warning rounded-pill px-3 fw-bold text-dark" href="#shadumittimurti">
+        Order Now
+      </a>
+    </li>
+  </ul>
+</div>
+
+  </div>
+</nav>
+
+
+  <!-- Hero Section -->
+  <section class="hero">
+    <div class="container">
+      <h1>Ganesh Chaturthi</h1>
+      <p>Stylish Eco-Friendly Ganesha Collection</p>
+      <a href="#shadumittimurti" class="btn btn-primary btn-lg mt-3">SEE MORE</a>
+    </div>
+  </section>
+
+  <!-- Popular Destinations -->
+  <section id="shadumittimurti" class="py-5">
+    <div class="container">
+      <h2 class="text-center mb-4">All IDOL'S</h2>
+      <div class="row mb-4">
+  <div class="col-md-6 mx-auto">
+    <input 
+      type="text" 
+      id="mainSearchInput" 
+      class="form-control form-control-lg shadow-sm"
+      placeholder="🔍 Search idol by name (e.g. Lalbaugh, Veling...)">
+  </div>
+</div>
+
+      <div class="row g-4">
+
+        <div class="col-md-4">
+          <div class="card h-100 shadow-lg text-center d-flex flex-column">
+            <img src="./asstes/MITTI 1.jpg" class="card-img-top fixed-img" alt="Ganpati 1">
+            <div class="card-body d-flex flex-column">
+              <h5 class="card-title fw-bold">Veling</h5>
+              <p class="card-text">Material : Eco - Friendly, <br> Model Size: 15 inch</p>
+              <h4 class="fw-bold mt-auto">₹ 4,999</h4>
+              <a href="#" class="btn btn-primary w-100 mt-3">Book Now</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-md-4">
+          <div class="card h-100 shadow-lg text-center d-flex flex-column">
+            <img src="./asstes/MITTI 2.jpg" class="card-img-top fixed-img" alt="Lalbaugh Cha Raja">
+            <div class="card-body d-flex flex-column">
+              <h5 class="card-title fw-bold">Lalbaugh Cha Raja</h5>
+              <p class="card-text">Material : Eco - Friendly,<br>Model Size: 24 inch</p>
+              <h4 class="fw-bold mt-auto">₹ 8,999</h4>
+              <a href="#" class="btn btn-primary w-100 mt-3">Book Now</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-md-4">
+          <div class="card h-100 shadow-lg text-center d-flex flex-column">
+            <img src="./asstes/MITTI 3.jpg" class="card-img-top fixed-img" alt=" Bal Ganaraj">
+            <div class="card-body d-flex flex-column">
+              <h5 class="card-title fw-bold"> Bal Ganaraj</h5>
+              <p class="card-text">Material : Eco - Friendly,<br>Model Size: 20 inch</p>
+              <h4 class="fw-bold mt-auto">₹ 6,499</h4>
+              <a href="#" class="btn btn-primary w-100 mt-3">Book Now</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-md-4">
+          <div class="card h-100 shadow-lg text-center d-flex flex-column">
+            <img src="./asstes/MITTI 4.jpg" class="card-img-top fixed-img" alt="Shrimant Dagduseth Halwai">
+            <div class="card-body d-flex flex-column">
+              <h5 class="card-title fw-bold">Shrimant Dagduseth Halwai</h5>
+              <p class="card-text">Material : Eco - Friendly,<br>Model Size: 24 inch</p>
+              <h4 class="fw-bold mt-auto">₹ 10,999</h4>
+              <a href="#" class="btn btn-primary w-100 mt-3">Book Now</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-md-4">
+          <div class="card h-100 shadow-lg text-center d-flex flex-column">
+            <img src="./asstes/MITTI 5.jpg" class="card-img-top fixed-img" alt=" Balaji Swaroopam">
+            <div class="card-body d-flex flex-column">
+              <h5 class="card-title fw-bold"> Balaji Swaroopam</h5>
+              <p class="card-text">Material : Eco - Friendly,<br>Model Size: 36 inch</p>
+              <h4 class="fw-bold mt-auto">₹ 12,499</h4>
+              <a href="#" class="btn btn-primary w-100 mt-3">Book Now</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-md-4">
+          <div class="card h-100 shadow-lg text-center d-flex flex-column">
+            <img src="./asstes/MITTI 6.jpg" class="card-img-top fixed-img" alt="Shri Hari">
+            <div class="card-body d-flex flex-column">
+              <h5 class="card-title fw-bold">Shri Hari</h5>
+              <p class="card-text">Material : Eco - Friendly, <br> Model Size : 72 Inch (6Ft)</p>
+              <h4 class="fw-bold mt-auto">₹ 45,999</h4>
+              <a href="#" class="btn btn-primary w-100 mt-3">Book Now</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-md-4">
+          <div class="card h-100 shadow-lg text-center d-flex flex-column">
+            <img src="./asstes/MITTI 7.jpg" class="card-img-top fixed-img" alt="Shreemant">
+            <div class="card-body d-flex flex-column">
+              <h5 class="card-title fw-bold">Shreemant</h5>
+              <p class="card-text">Material : Eco - Friendly,<br>model Size: 28 inch</p>
+              <h4 class="fw-bold mt-auto">₹ 8,499</h4>
+              <a href="#" class="btn btn-primary w-100 mt-3">Book Now</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-md-4">
+          <div class="card h-100 shadow-lg text-center d-flex flex-column">
+            <img src="./asstes/MITTI 8.jpg" class="card-img-top fixed-img" alt="Shri Krishna Swaroop">
+            <div class="card-body d-flex flex-column">
+              <h5 class="card-title fw-bold">Shri Krishna Swaroop</h5>
+              <p class="card-text">Material : Eco - Friendly <br>Model Size: 30 inch</p>
+              <h4 class="fw-bold mt-auto">₹ 10,999</h4>
+              <a href="#" class="btn btn-primary w-100 mt-3">Book Now</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-md-4">
+          <div class="card h-100 shadow-lg text-center d-flex flex-column">
+            <img src="./asstes/MITTI 9.jpg" class="card-img-top fixed-img" alt="Titwala">
+            <div class="card-body d-flex flex-column">
+              <h5 class="card-title fw-bold">Titwala</h5>
+              <p class="card-text">Material : Eco - Friendly <br> Model Size : 24 inch</p>
+              <h4 class="fw-bold mt-auto">₹ 9,499</h4>
+              <a href="#" class="btn btn-primary w-100 mt-3">Book Now</a>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- Services -->
+ <section id="services" class="services-section">
+  <h2 class="section-title">Our Services</h2>
+
+  <div class="services-grid">
+    <div class="service-card">
+      <h3>Repainting</h3>
+      <p>Bring back the original shine of your Ganpati idols with expert repainting.</p>
+    </div>
+
+    <div class="service-card">
+      <h3>Fibre Models</h3>
+      <p>Durable and lightweight fibre Ganpati idols with divine finishing.</p>
+    </div>
+
+    <div class="service-card">
+      <h3>Miniature Idols</h3>
+      <p>Beautiful miniature Ganpati idols perfect for home and gifts.</p>
+    </div>
+
+    <div class="service-card">
+      <h3>Fibre Repairing</h3>
+      <p>Restore damaged idols with expert fibre repairing service.</p>
+    </div>
+
+    <div class="last-row">
+      <div class="service-card">
+        <h3>3D Modeling</h3>
+        <p>Custom Ganpati idol designs using modern 3D modeling techniques.</p>
+      </div>
+  
+      <div class="service-card">
+        <h3>Refurbishment</h3>
+        <p>Old Ganpati idols restored to fresh new life.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+  <!-- contact us -->
+  <section class="contact-section" id="contact">
+  <div class="container">
+    <h2 class="section-title">For Enquiries & Booking</h2>
+    <p class="section-subtitle">Shivatmajam Creation</p>
+
+    <div class="contact-grid">
+      <!-- Contact Info Card -->
+      <div class="contact-card glass">
+        <h3>📞 Contact Information</h3>
+        <ul>
+          <li>📱 <a href="tel:8286631234">+91 82866 31234</a></li>
+          <li>✉️ <a href="mailto:katebandhuenterprises@gmail.com">katebandhuenterprises@gmail.com</a></li>
+          <li>📸 <a href="https://instagram.com/shivatmajamcreation" target="_blank">@ShivatmajamCreation</a></li>
+        </ul>
+
+        <div class="contact-buttons">
+          <a href="https://wa.me/918286631234" class="btn whatsapp-btn">WhatsApp Now</a>
+          <a href="javascript:void(0)" class="btn order-btn" onclick="openBookingForm()">Book Your Ganpati</a>
+        </div>
+      </div>
+
+      <!-- Address + Map -->
+      <div class="contact-card glass">
+        <h3>📍 Our Address</h3>
+        <p>
+          Shivatmajam Creation,<br />
+          Worli, Mumbai, Maharashtra 400018, India
+        </p>
+
+        <div class="map-wrapper">
+          <iframe
+            src="https://www.google.com/maps?q=Worli%20Mumbai&output=embed"
+            loading="lazy"
+            allowfullscreen
+          ></iframe>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Booking Form Modal -->
+<div id="bookingModal" class="booking-modal">
+  <div class="booking-content glass">
+    <span class="close-btn" onclick="closeBookingForm()">&times;</span>
+    <h2>🪔 Ganpati Booking Form</h2>
+
+    <form id="ganpatiForm">
+      <div class="form-group">
+        <input type="text" required placeholder="Your Full Name" />
+      </div>
+
+      <div class="form-group">
+        <input type="tel" required placeholder="Mobile Number" />
+      </div>
+
+      <div class="form-group">
+        <input type="email" required placeholder="Email Address" />
+      </div>
+
+      <div class="form-group">
+        <select required>
+          <option value="">Select Ganpati Type</option>
+          <option>Eco-Friendly Idol</option>
+          <option>Miniature Idol</option>
+          <option>Fibre Idol</option>
+          <option>Custom 3D Model</option>
+        </select>
+      </div>
+
+      <div class="form-group">
+        <select required>
+          <option value="">Select Idol Size</option>
+          <option>1.5 ft</option>
+          <option>2 ft</option>
+          <option>3 ft</option>
+          <option>4 ft</option>
+          <option>Custom Size</option>
+        </select>
+      </div>
+
+      <div class="form-group">
+        <textarea rows="3" placeholder="Any custom requirement? (Optional)"></textarea>
+      </div>
+
+      <button type="submit" class="submit-btn">Confirm Booking</button>
+    </form>
+  </div>
+</div>
+
+<!-- Thank You Popup -->
+<div id="thankYouPopup" class="thankyou-modal">
+  <div class="thankyou-content glass">
+    <div class="tick-circle">✓</div>
+    <h2>Thank You! 🙏</h2>
+    <p>
+      Your Ganpati booking request has been received. <br />
+      Our team will contact you shortly.
+    </p>
+    <button class="thankyou-btn" onclick="closeThankYou()">Close</button>
+  </div>
+</div>
+
+
+
+  <!-- Footer -->
+  <footer class="vibrant-footer">
+  <div class="container py-5">
+    <div class="row gy-4">
+
+      <div class="col-md-4">
+        <h5>About Shivatmajam</h5>
+        <p>We create premium eco-friendly Ganpati idols with artistic craftsmanship and festive devotion.</p>
+      </div>
+
+      <div class="col-md-4">
+        <h5>Quick Links</h5>
+        <ul class="list-unstyled">
+          <li><a href="#shadumittimurti">Eco-Friendly Idols</a></li>
+          <li><a href="#services">Services</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </div>
+
+      <div class="col-md-4">
+        <h5>Connect With Us</h5>
+        <p><i class="fa-solid fa-location-dot me-2"></i> Worli, Mumbai</p>
+        <p><i class="fa-solid fa-phone me-2"></i> +91 82866 31234</p>
+        <p><i class="fa-solid fa-envelope me-2"></i> katebandhuenterprises@gmail.com</p>
+
+        <div class="footer-social mt-3">
+          <a href="#"><i class="fa-brands fa-instagram"></i></a>
+          <a href="#"><i class="fa-brands fa-whatsapp"></i></a>
+          <a href="#"><i class="fa-brands fa-facebook"></i></a>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <div class="footer-bottom text-center py-3">
+    © 2025 Shivatmajam Creation | Crafted with ❤️ for Ganesh Chaturthi
+  </div>
+</footer>
+
+
+  <!-- Bootstrap JS -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script>
+  function openBookingForm() {
+    document.getElementById("bookingModal").style.display = "flex";
+  }
+
+  function closeBookingForm() {
+    document.getElementById("bookingModal").style.display = "none";
+  }
+
+  function closeThankYou() {
+    document.getElementById("thankYouPopup").style.display = "none";
+  }
+
+  // Form submit handle
+  document.getElementById("ganpatiForm").addEventListener("submit", function (e) {
+    e.preventDefault(); // page reload roko
+
+    // Booking modal band karo
+    closeBookingForm();
+
+    // Thoda delay ke baad Thank You popup dikhao
+    setTimeout(() => {
+      document.getElementById("thankYouPopup").style.display = "flex";
+    }, 300);
+
+    // Form reset
+    this.reset();
+  });
+</script>
+
+<script>
+  const mainSearchInput = document.getElementById("mainSearchInput");
+  const allCards = document.querySelectorAll("#shadumittimurti .col-md-4");
+
+  mainSearchInput.addEventListener("input", function () {
+    const searchValue = this.value.toLowerCase();
+
+    allCards.forEach(card => {
+      const title = card.querySelector(".card-title").innerText.toLowerCase();
+
+      if (title.includes(searchValue)) {
+        card.style.display = "block";
+      } else {
+        card.style.display = "none";
+      }
+    });
+  });
+</script>
+
+ 
+  <!-- Bootstrap Icons -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css">
+</body>
+
+</html>
+
+<!-- Option 1: Bootstrap Bundle with Popper -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/js/bootstrap.bundle.min.js"
+  integrity="sha384-MrcW6ZMFYlzcLA8Nl+NtUVF0sA7MsXsP1UyJoMp4YLEuNSfAP+JcXn/tWtIaxVXM" crossorigin="anonymous"></script>
+</body>
+
+</html>
